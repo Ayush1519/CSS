@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    h1{
+        background-color: aquamarine;
+        /* border-style: solid;
+        border-width: 2px;
+        border-color:brown; */
+        border:solid blue 3px;
+        border-bottom-right-radius: 5px;
+        border-top-left-radius: 5px;
+        /* width: 320px;/*
+        height: 200px;  */
+
+    } 
+
+    span{
+        background-color:chartreuse;
+        border:solid blue 3px;
+        border-radius: 5px;
+        width: 320px;
+        height: 200px;
+        
+    }
+
+    .firstPara{
+        background-color: blanchedalmond;
+        border: solid black 3px;
+        border-radius: 5px;  
+        width: 320px;
+        height: 200px; 
+        
+        
+        /* padding: 90px;     
+        margin: 90px; */
+    }
+
+    .secondPara{
+        background-color: lightblue;
+        border: solid black 3px;
+        border-radius: 5px;
+        width: 320px;
+        height: 200px; 
+    }
+
+    .thirdPara{
+        background-color: lightcoral;
+        border: solid black 3px;
+        border-radius: 5px;
+        width: 320px;
+        height: 200px; 
+    }
+
+    
+</style>
+<body>
+    
+    <h1>
+        Welcome to Lecture 15
+    </h1>
+
+    <span>
+        Welcome to lecture 15 of Wed Dev Course
+    </span>
+    <p class="firstPara">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quod omnis 
+    recusandae placeat cum libero veniam ipsa culpa facilis illo quo accusamus
+    voluptatibus officia, debitis necessitatibus ad impedit autem, dignissimos 
+    corrupti deleniti hic saepe dolorem natus quis. Dolores atque est voluptas?
+    </p>
+
+    <p class="secondPara">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam iusto fugit quod dolorem. Impedit consequatur voluptatum voluptate cumque molestias eveniet quasi dignissimos aperiam, corporis iste possimus dolor fuga beatae sequi a voluptas placeat nihil, vel sed assumenda velit reprehenderit illum? Rem vitae facere, at optio eaque accusantium dicta veritatis omnis.</p>
+    <p class="thirdPara">Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt aliquid iste officiis, dolor tenetur ad veritatis modi odio nesciunt sed impedit obcaecati possimus vitae rem?</p>
+</body>
+</html>

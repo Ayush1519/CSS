@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flexbox Layout Showcase</title>
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --accent: #3498db;
+      --light: #ecf0f1;
+      --dark: #34495e;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--light);
+      color: var(--primary);
+    }
+
+    h1 {
+      text-align: center;
+      padding: 20px;
+      font-size: 2rem;
+      color: var(--dark);
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      flex-direction: row;
+      justify-content: space-evenly;
+      align-items: stretch;
+      align-content: space-around;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      min-height: 600px;
+    }
+
+    .box {
+      flex: 1 1 250px;
+      margin: 15px;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 1.1rem;
+      color: white;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    #box1 {
+      background-color: var(--accent);
+      order: 2;
+      align-self: flex-start;
+    }
+
+    #box2 {
+      background-color: #27ae60;
+      order: 1;
+      flex-grow: 2;
+    }
+
+    #box3 {
+      background-color: #e67e22;
+      order: 3;
+      flex-shrink: 2;
+    }
+
+    #box4 {
+      background-color: #8e44ad;
+      order: 0;
+      flex-basis: 300px;
+      align-self: flex-end;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Flexbox Layout Showcase</h1>
+  <div class="container">
+    <div class="box" id="box1">Box 1</div>
+    <div class="box" id="box2">Box 2</div>
+    <div class="box" id="box3">Box 3</div>
+    <div class="box" id="box4">Box 4</div>
+  </div>
+</body>
+</html>

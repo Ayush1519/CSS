@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ball Catch Game</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #111;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+    }
+
+    #gameArea {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .paddle {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      width: 150px;
+      height: 25px;
+      background: linear-gradient(to right, #00ff99, #00ccff);
+      border-radius: 15px;
+      transform: translateX(-50%);
+      transition: transform 0.3s ease;
+    }
+
+    .paddle:hover {
+      transform: translateX(-50%) scale(1.05);
+      box-shadow: 0 0 15px #00ffcc;
+    }
+
+    .ball {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+
+    .score {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 20px;
+    }
+
+    .gameOver {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 30px;
+      color: #ff4444;
+      display: none;
+      text-align: center;
+    }
+
+    .restartBtn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 18px;
+      background: #00ccff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: #fff;
+      transition: background 0.3s ease;
+    }
+
+    .restartBtn:hover {
+      background: #0099cc;
+    }
+  </style>
+</head>
+<body>
+  <div id="gameArea">
+    <div class="score">Score: 0</div>
+    <div class="paddle" id="paddle"></div>
+    <div class="ball" id="ball"></div>
+    <div class="gameOver" id="gameOver">
+      💥 Try Again!<br>
+      Final Score: <span id="finalScore">0</span><br>
+      <button class="restartBtn" onclick="restartGame()">Restart</button>
+    </div>
+  </div>
+
+  <script>
+    const paddle = document.getElementById("paddle");
+    const ball = document.getElementById("ball");
+    const scoreDisplay = document.querySelector(".score");
+    const gameOver = document.getElementById("gameOver");
+    const finalScore = document.getElementById("finalScore");
+
+    let paddleX = window.innerWidth / 2 - 75;
+    let ballY = 0;
+    let ballX = Math.random() * (window.innerWidth - 20);
+    let score = 0;
+    let gameRunning = true;
+    let ballSpeed = 3; // Slower speed for easier gameplay
+
+    document.addEventListener("keydown", (e) => {
+      if (!gameRunning) return;
+      if (e.key === "ArrowLeft") {
+        paddleX -= 30;
+      } else if (e.key === "ArrowRight") {
+        paddleX += 30;
+      }
+      paddleX = Math.max(0, Math.min(window.innerWidth - 150, paddleX));
+      paddle.style.left = paddleX + "px";
+    });
+
+    function dropBall() {
+      if (!gameRunning) return;
+
+      ballY += ballSpeed;
+      ball.style.top = ballY + "px";
+      ball.style.left = ballX + "px";
+
+      const paddleTop = window.innerHeight - 30;
+      if (
+        ballY >= paddleTop - 20 &&
+        ballX + 20 > paddleX &&
+        ballX < paddleX + 150
+      ) {
+        score++;
+        scoreDisplay.textContent = "Score: " + score;
+        resetBall();
+      }
+
+      if (ballY > window.innerHeight) {
+        endGame();
+      } else {
+        requestAnimationFrame(dropBall);
+      }
+    }
+
+    function resetBall() {
+      ballY = 0;
+      ballX = Math.random() * (window.innerWidth - 20);
+    }
+
+    function endGame() {
+      gameRunning = false;
+      finalScore.textContent = score;
+      gameOver.style.display = "block";
+    }
+
+    function restartGame() {
+      score = 0;
+      scoreDisplay.textContent = "Score: 0";
+      ballY = 0;
+      ballX = Math.random() * (window.innerWidth - 20);
+      paddleX = window.innerWidth / 2 - 75;
+      paddle.style.left = paddleX + "px";
+      gameOver.style.display = "none";
+      gameRunning = true;
+      dropBall();
+    }
+
+    dropBall();
+  </script>
+</body>
+</html>
